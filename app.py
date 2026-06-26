@@ -281,7 +281,7 @@ with tab_prog:
         st.info("No workout data found.")
         st.stop()
 
-    cutoff = pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=7)
+    cutoff = pd.Timestamp.now().normalize() - pd.Timedelta(days=7)
     recent_count = df[df["date"] >= cutoff]["workout"].nunique() if not df.empty else 0
 
     col1, col2, col3 = st.columns(3)
@@ -298,7 +298,7 @@ with tab_prog:
         st.bar_chart(vps.set_index("date")["volume"])
 
     st.subheader("Weekly sets per muscle group (last 28 days)")
-    four_weeks_ago = pd.Timestamp.now() - pd.Timedelta(days=28)
+    four_weeks_ago = pd.Timestamp.now().normalize() - pd.Timedelta(days=28)
     df_recent = df[df["date"] >= four_weeks_ago]
     wsm = weekly_sets_by_muscle(df_recent)
     if not wsm.empty:
